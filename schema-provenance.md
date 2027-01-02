@@ -1,0 +1,1 @@
+[Brain Package schema and fictional fixture](https://github.com/Icikonshop/icik-robot-brain-package/tree/3b01b6e129043fda9e1826556e8dac3fb8f5cd97) are copied from draft commit `3b01b6e129043fda9e1826556e8dac3fb8f5cd97`. Review in coordination; re-run tests on version changes. / Schéma et exemple copiés du brouillon indiqué ; revue conjointe et tests lors des changements.
