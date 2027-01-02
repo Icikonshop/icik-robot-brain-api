@@ -1,0 +1,134 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ICIK Robot Brain \u2014 offline mock contract",
+    "version": "0.1.0",
+    "description": "A fictional, local contract for synthetic manifest shape checks. No deployed service, real user data, or robot control."
+  },
+  "servers": [
+    {
+      "url": "https://example.invalid",
+      "description": "Non-resolving placeholder; no live service."
+    }
+  ],
+  "paths": {
+    "/v0/capabilities": {
+      "get": {
+        "operationId": "getCapabilities",
+        "responses": {
+          "200": {
+            "description": "Mock capabilities",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Capabilities"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v0/packages/validate": {
+      "post": {
+        "operationId": "validateSyntheticManifest",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "schema/brain-package-manifest.schema.json"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Manifest shape accepted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Validation"
+                    },
+                    {
+                      "properties": {
+                        "valid": {
+                          "const": true
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Manifest shape rejected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "allOf": [
+                    {
+                      "$ref": "#/components/schemas/Validation"
+                    },
+                    {
+                      "properties": {
+                        "valid": {
+                          "const": false
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Capabilities": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "api_version",
+          "mode",
+          "capabilities"
+        ],
+        "properties": {
+          "api_version": {
+            "const": "0.1.0"
+          },
+          "mode": {
+            "const": "synthetic-only"
+          },
+          "capabilities": {
+            "const": [
+              "manifest-shape-validation"
+            ]
+          }
+        }
+      },
+      "Validation": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "valid",
+          "scope"
+        ],
+        "properties": {
+          "valid": {
+            "type": "boolean"
+          },
+          "scope": {
+            "const": "synthetic-manifest-shape-only"
+          }
+        }
+      }
+    }
+  }
+}
